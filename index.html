@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضريبة — حاسبة ضريبة القيمة المضافة والفاتورة · Eng Amer Karim · AK125</title>
+<meta name="description" content="ضريبة: حاسبة ضريبة القيمة المضافة من Eng Amer Karim (AK125). شامل أو غير شامل، بنسب 14% و15% و5% أو نسبة مخصصة، مع فاتورة متعددة البنود وإجمالي دقيق.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#f5f7fb">
+<meta property="og:title" content="ضريبة — حاسبة ضريبة القيمة المضافة · Eng Amer Karim · AK125">
+<meta property="og:description" content="الصافي والضريبة والإجمالي في لحظة، لفاتورة كاملة كمان.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a8a'/%3E%3Ctext x='50' y='70' font-size='46' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%D9%AA%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "jobTitle": "Engineer",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ضريبة — حاسبة ضريبة القيمة المضافة",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "author": { "@type": "Person", "name": "Eng Amer Karim", "identifier": "AK125" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5f7fb; --card:#ffffff; --ink:#111a2e; --ink2:#33415c;
+  --muted:#6b7a99; --line:#e2e8f4; --navy:#1e3a8a; --navy2:#2f4fb8;
+  --teal:#0d9488; --amber:#d97706; --red:#dc2626; --r:16px;
+  --mono:"Consolas","SF Mono",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,"Noto Kufi Arabic",sans-serif}
+h1,h2,h3{margin:0 0 .5em;line-height:1.28;font-weight:800;letter-spacing:-.3px}
+p{margin:0 0 1em}
+a{color:var(--navy);text-decoration:none;border-bottom:2px solid rgba(30,58,138,.25)}
+a:hover{color:var(--navy2);border-bottom-color:var(--navy2)}
+.wrapd{width:min(1080px,92vw);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--navy);color:#fff;padding:8px 14px;border-radius:10px;z-index:99}
+.skip:focus{inset-inline-start:12px}
+
+header.site{position:sticky;top:0;z-index:60;background:rgba(245,247,251,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbard{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--ink);border:0}
+.brand .mark{width:34px;height:34px;border-radius:11px;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-weight:900;font-size:15px}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px}
+nav.mainnav{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+nav.mainnav a{font-size:13.5px;color:var(--muted);padding:7px 11px;border-radius:9px;border:0;font-weight:700}
+nav.mainnav a:hover{background:#e8edf8;color:var(--ink)}
+.sndbtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 11px;font-size:13px;cursor:pointer;font-family:inherit;font-weight:700}
+.sndbtn[aria-pressed="true"]{background:rgba(13,148,136,.1);border-color:rgba(13,148,136,.45);color:var(--teal)}
+
+.hero{position:relative;overflow:hidden;padding:48px 0 26px}
+.hero .bl{position:absolute;inset-inline-end:-120px;top:-140px;width:470px;height:470px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,58,138,.12),transparent 66%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:30px;align-items:center;position:relative}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--navy);
+  background:rgba(30,58,138,.07);border:1px solid rgba(30,58,138,.2);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.pdot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pd 2.4s infinite}
+@keyframes pd{0%{box-shadow:0 0 0 0 rgba(13,148,136,.5)}70%{box-shadow:0 0 0 11px rgba(13,148,136,0)}100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}}
+.hero h1{font-size:clamp(28px,4.3vw,46px);letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--navy)}
+.hero p.lead{font-size:clamp(15px,1.7vw,17px);color:var(--muted);max-width:52ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:12px;font-weight:800;font-size:14.5px;
+  border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,background .15s}
+.btn.primary{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(30,58,138,.2)}
+.btn.primary:hover{transform:translateY(-2px);background:var(--navy2)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:#eef2fb;border-color:var(--navy);color:var(--navy)}
+
+/* scene: receipt */
+.scened{position:relative;height:300px;display:grid;place-items:center}
+.receipt{width:236px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 20px 44px rgba(17,26,46,.16);
+  position:relative;border:1px solid var(--line);animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+.receipt .rh{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:1px}
+.receipt .ln{height:1px;background:var(--line);margin:9px 0}
+.receipt .row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:5px 0}
+.receipt .row.tot{font-weight:900;color:var(--navy);font-size:14px}
+.receipt .row.vat{color:var(--amber);font-weight:800}
+.scened .cd{position:absolute;font-family:var(--mono);font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);
+  padding:4px 9px;border-radius:8px;color:var(--navy);box-shadow:0 6px 16px rgba(17,26,46,.08);animation:bobd 5s ease-in-out infinite}
+.scened .c1{top:14px;inset-inline-start:2px}
+.scened .c2{bottom:24px;inset-inline-end:0;animation-delay:1.3s;color:var(--teal)}
+@keyframes bobd{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+section{padding:40px 0;scroll-margin-top:78px}
+.sec-head{max-width:66ch;margin-bottom:20px}
+.sec-head .kicker{font-size:12.5px;font-weight:900;color:var(--teal);letter-spacing:1px;margin-bottom:6px}
+.sec-head h2{font-size:clamp(21px,2.9vw,30px)}
+.sec-head p{color:var(--muted);margin:0;font-size:15px}
+/* calculator */
+.calcbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 10px 28px rgba(17,26,46,.05)}
+.modetabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.mtab{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-family:inherit;font-size:13.5px;font-weight:800;
+  color:var(--muted);cursor:pointer}
+.mtab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.mtab:hover:not(.on){border-color:var(--navy);color:var(--navy)}
+.inrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11.5px;color:var(--muted);font-weight:900}
+.fld input,.fld select{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:11px 13px;
+  font-family:inherit;font-size:15px;font-weight:700}
+.fld input{font-family:var(--mono);font-size:19px;width:190px}
+.fld select{min-width:130px}
+.fld input:focus,.fld select:focus{outline:2px solid rgba(30,58,138,.25);border-color:var(--navy)}
+.rates{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rbtn{background:#f4f6fc;border:1px solid var(--line);color:var(--ink2);border-radius:9px;padding:7px 13px;
+  font-family:var(--mono);font-size:13px;font-weight:800;cursor:pointer}
+.rbtn:hover{border-color:var(--navy);color:var(--navy)}
+.rbtn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.rcard{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
+.rcard .l{font-size:11.5px;color:var(--muted);font-weight:900}
+.rcard .v{font-family:var(--mono);font-size:clamp(19px,2.9vw,26px);font-weight:900;color:var(--ink);margin-top:4px}
+.rcard.vat{background:rgba(217,119,6,.07);border-color:rgba(217,119,6,.28)}
+.rcard.vat .v{color:var(--amber)}
+.rcard.tot{background:rgba(30,58,138,.06);border-color:rgba(30,58,138,.25)}
+.rcard.tot .v{color:var(--navy)}
+.formula{margin-top:14px;background:#111a2e;color:#dfe7ff;border-radius:12px;padding:14px 16px;font-family:var(--mono);font-size:13px;line-height:1.9}
+.formula b{color:#8ff0e2}
+
+/* invoice */
+.invhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.invhead h3{margin:0;font-size:16px}
+.invhead .sp{flex:1}
+.invrows{display:flex;flex-direction:column;gap:8px}
+.invrow{display:grid;grid-template-columns:1fr 140px 130px 34px;gap:8px;align-items:center}
+.invrow input{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:9px 11px;
+  font-family:inherit;font-size:14px;font-weight:700;width:100%}
+.invrow input.amt{font-family:var(--mono);text-align:start}
+.invrow .line-vat{font-family:var(--mono);font-size:13px;font-weight:800;color:var(--amber);text-align:center}
+.invrow .delx{background:#fff;border:1px solid var(--line);color:#a0aec8;border-radius:9px;width:34px;height:36px;cursor:pointer;font-size:14px}
+.invrow .delx:hover{border-color:var(--red);color:var(--red)}
+.invheads{display:grid;grid-template-columns:1fr 140px 130px 34px;gap:8px;font-size:11.5px;color:var(--muted);font-weight:900;margin-bottom:6px}
+.invfoot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.ifcell{text-align:center}
+.ifcell .l{font-size:11.5px;color:var(--muted);font-weight:900}
+.ifcell .v{font-family:var(--mono);font-size:clamp(17px,2.5vw,22px);font-weight:900;color:var(--ink);margin-top:3px}
+.ifcell.t .v{color:var(--navy)}
+.ifcell.v .v{color:var(--amber)}
+.addrowbtn{margin-top:12px;background:#fff;border:1px dashed var(--line);color:var(--navy);border-radius:10px;padding:9px 16px;
+  font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;width:100%}
+.addrowbtn:hover{border-color:var(--navy);background:#f4f6fc}
+.copyline{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.copybtn{background:#111a2e;color:#fff;border:0;border-radius:10px;padding:10px 18px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.copybtn:hover{background:#1c2b47}
+.copybtn.alt{background:#eef2fb;color:var(--navy);border:1px solid var(--line)}
+
+/* guide/about */
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gitem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.gitem .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:900;
+  background:rgba(30,58,138,.08);color:var(--navy);margin-bottom:12px}
+.gitem h3{font-size:15.5px;margin:0 0 6px}
+.gitem p{margin:0;font-size:13.5px;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.about .box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.about ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14px}
+.about li{margin-bottom:8px}
+.about li b{color:var(--ink)}
+kbd{background:#f4f6fc;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:12px;font-family:var(--mono);color:var(--navy)}
+
+footer.site{border-top:1px solid var(--line);margin-top:26px;padding:26px 0 34px;background:#eef1f8}
+.fgrid{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer .fname{font-weight:900;font-size:15px}
+footer .fname b{color:var(--navy)}
+footer .fmeta{font-size:12.5px;color:var(--muted)}
+footer nav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.toastd{position:fixed;inset-inline:0;bottom:22px;margin-inline:auto;width:max-content;max-width:90vw;background:#111a2e;
+  color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:800;
+  box-shadow:0 14px 34px rgba(17,26,46,.28);opacity:0;transform:translateY(14px);transition:.25s;z-index:90;pointer-events:none}
+.toastd.on{opacity:1;transform:translateY(0)}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:16px}
+  .scened{height:240px;order:-1}
+  .res3{grid-template-columns:1fr}
+  .guide{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
+  .invrow,.invheads{grid-template-columns:1fr 110px 34px}
+  .invrow .line-vat{display:none}
+}
+@media (max-width:620px){
+  nav.mainnav a{padding:6px 8px;font-size:12.5px}
+  .fld input{width:100%}
+  .inrow{flex-direction:column;align-items:stretch}
+  .invfoot{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">تخطَّ إلى الحاسبة</a>
+<header class="site">
+  <div class="wrapd topbard">
+    <a class="brand" href="#top">
+      <span class="mark">AK</span>
+      <span>Eng Amer Karim<span><small>AK125 · ضريبة</small></span></span>
+    </a>
+    <nav class="mainnav">
+      <a href="#calc">الحاسبة</a>
+      <a href="#invoice">الفاتورة</a>
+      <a href="#guide">القواعد</a>
+      <a href="#about">عن المشروع</a>
+    </nav>
+    <button class="sndbtn" id="sndBtn" aria-pressed="false" title="تشغيل أو كتم الصوت">🔇 الصوت</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="bl"></div>
+  <div class="wrapd hero-grid">
+    <div>
+      <span class="tag"><span class="pdot"></span> حساب في المتصفح — مفيش أرقام بتطلع من جهازك</span>
+      <h1>الصافي والضريبة<br><em>والإجمالي</em> — في لحظة</h1>
+      <p class="lead">اكتب المبلغ واختار النسبة، وحدّد شامل ولا غير شامل. ولو عندك فاتورة كاملة، ضيف بنودها مرة واحدة واطلع على الإجمالي النهائي.</p>
+      <div class="cta">
+        <a class="btn primary" href="#calc">احسب ضريبة ↓</a>
+        <a class="btn ghost" href="#invoice">فاتورة ببنود</a>
+      </div>
+    </div>
+    <div class="scened" aria-hidden="true">
+      <div class="receipt">
+        <div class="rh">INVOICE · AK125</div>
+        <div class="ln"></div>
+        <div class="row"><span>الصافي</span><span>1,000.00</span></div>
+        <div class="row vat"><span>ضريبة 14%</span><span>140.00</span></div>
+        <div class="ln"></div>
+        <div class="row tot"><span>الإجمالي</span><span>1,140.00</span></div>
+      </div>
+      <div class="cd c1">شامل / غير شامل</div>
+      <div class="cd c2">14% · 15% · 5%</div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrapd">
+    <div class="sec-head">
+      <div class="kicker">الحاسبة</div>
+      <h2>مبلغ واحد</h2>
+      <p>«غير شامل» يعني المبلغ من غير ضريبة، و«شامل» يعني المبلغ فيه الضريبة خلاص والصافي بيتحسب منها.</p>
+    </div>
+
+    <div class="calcbox">
+      <div class="modetabs" id="modetabs">
+        <button class="mtab on" data-mode="excl" type="button">غير شامل الضريبة</button>
+        <button class="mtab" data-mode="incl" type="button">شامل الضريبة</button>
+      </div>
+
+      <div class="inrow">
+        <div class="fld"><label for="amount">المبلغ</label>
+          <input id="amount" type="text" inputmode="decimal" value="1000" autocomplete="off">
+        </div>
+        <div class="fld"><label for="rate">نسبة الضريبة</label>
+          <select id="rate">
+            <option value="14" selected>14% — مصر</option>
+            <option value="15">15% — السعودية</option>
+            <option value="5">5% — إمارات</option>
+            <option value="0">0% — معفى</option>
+            <option value="custom">نسبة مخصصة</option>
+          </select>
+        </div>
+        <div class="fld" id="customWrap" style="display:none"><label for="customRate">النسبة %</label>
+          <input id="customRate" type="number" min="0" max="100" step="0.01" value="10" style="width:110px">
+        </div>
+      </div>
+
+      <div class="rates">
+        <button class="rbtn" data-rate="14" type="button">14%</button>
+        <button class="rbtn" data-rate="15" type="button">15%</button>
+        <button class="rbtn" data-rate="5" type="button">5%</button>
+        <button class="rbtn" data-rate="0" type="button">0%</button>
+      </div>
+
+      <div class="res3">
+        <div class="rcard"><div class="l">الصافي</div><div class="v" id="vNet">—</div></div>
+        <div class="rcard vat"><div class="l">الضريبة</div><div class="v" id="vVat">—</div></div>
+        <div class="rcard tot"><div class="l">الإجمالي</div><div class="v" id="vGross">—</div></div>
+      </div>
+
+      <div class="formula" id="formula">—</div>
+    </div>
+  </div>
+</section>
+
+<section id="invoice">
+  <div class="wrapd">
+    <div class="sec-head">
+      <div class="kicker">الفاتورة</div>
+      <h2>فاتورة ببنود</h2>
+      <p>كل بند بمبلغه، والصفحة تحسب ضريبة كل بند على حدة (تقريب لرقمين) وتجمعها — نفس اللي بيحصل في أي فاتورة مطبوعة.</p>
+    </div>
+
+    <div class="calcbox">
+      <div class="invhead">
+        <h3>بنود الفاتورة</h3>
+        <span class="sp"></span>
+        <span style="font-size:12.5px;color:var(--muted);font-weight:800" id="invRateLbl">الضريبة 14%</span>
+      </div>
+      <div class="invheads"><span>البند</span><span>المبلغ</span><span>الضريبة</span><span></span></div>
+      <div class="invrows" id="invrows"></div>
+      <button class="addrowbtn" id="addRow" type="button">+ ضيف بند</button>
+
+      <div class="invfoot">
+        <div class="ifcell"><div class="l">الصافي</div><div class="v" id="iNet">—</div></div>
+        <div class="ifcell v"><div class="l">الضريبة</div><div class="v" id="iVat">—</div></div>
+        <div class="ifcell t"><div class="l">الإجمالي</div><div class="v" id="iGross">—</div></div>
+      </div>
+
+      <div class="copyline">
+        <button class="copybtn" id="copyInv" type="button">انسخ ملخص الفاتورة</button>
+        <button class="copybtn alt" id="clearInv" type="button">تفريغ البنود</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrapd">
+    <div class="sec-head">
+      <div class="kicker">القواعد</div>
+      <h2>المعادلات المستخدمة</h2>
+      <p>مفيش حسابات مخفية — دي المعادلات بالظبط زي ما هي في الكود.</p>
+    </div>
+    <div class="guide">
+      <div class="gitem"><div class="ic">۱</div><h3>غير شامل</h3><p>الضريبة = المبلغ × النسبة ÷ 100، والإجمالي = المبلغ + الضريبة. مثال: 1000 عند 14% → ضريبة 140 وإجمالي 1140.</p></div>
+      <div class="gitem"><div class="ic">۲</div><h3>شامل</h3><p>الصافي = المبلغ ÷ (1 + النسبة ÷ 100)، والضريبة = المبلغ − الصافي. مثال: 1140 شامل 14% → صافي 1000.</p></div>
+      <div class="gitem"><div class="ic">۳</div><h3>الفاتورة</h3><p>كل بند بيتحسب لوحده وبعدها بتتجمع الضرايب والصوافي. مجموع ضريبة البنود ممكن يفرق قرش عن حساب الإجمالي مرة واحدة — وده طبيعي في الفواتير.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrapd">
+    <div class="sec-head">
+      <div class="kicker">عن المشروع</div>
+      <h2>ليه «ضريبة»؟</h2>
+      <p>لأن الفرق بين «شامل» و«غير شامل» بيكلّف ناس فلوس كل يوم في الفواتير.</p>
+    </div>
+    <div class="about">
+      <div class="box">
+        <h3 style="font-size:16px">إيه اللي جواه</h3>
+        <ul>
+          <li><b>الاتجاهين</b> — شامل وغير شامل، تحويل بينهم في ثانية.</li>
+          <li><b>نسب جاهزة</b> — 14% و15% و5% و0%، وأي نسبة مخصصة.</li>
+          <li><b>فاتورة ببنود</b> — ضيف بنودك وتشوف ضريبة كل بند والإجمالي.</li>
+          <li><b>نسخ الملخص</b> — نص جاهز للصق في إيميل أو واتساب.</li>
+          <li><b>مفيش سيرفر</b> — كل الحساب في المتصفح.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 style="font-size:16px">اختصارات</h3>
+        <ul>
+          <li><kbd>I</kbd> — بدّل بين شامل وغير شامل.</li>
+          <li><kbd>+</kbd> — ضيف بند في الفاتورة.</li>
+          <li><kbd>C</kbd> — انسخ ملخص الفاتورة.</li>
+        </ul>
+        <p style="font-size:13px;color:var(--muted);margin:12px 0 0">الأداة مساعدة حسابية، ومش بديل عن الفاتورة الضريبية الرسمية أو استشارة محاسب.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrapd fgrid">
+    <div>
+      <div class="fname">Eng Amer Karim · <b>AK125</b></div>
+      <div class="fmeta">ضريبة — حاسبة ضريبة القيمة المضافة · 2026</div>
+    </div>
+    <nav>
+      <a href="#calc">الحاسبة</a>
+      <a href="#invoice">الفاتورة</a>
+      <a href="#guide">القواعد</a>
+      <a href="https://cv-amer.vercel.app/" target="_blank" rel="noopener">السيرة الذاتية</a>
+    </nav>
+  </div>
+</footer>
+<div class="toastd" id="toastd" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var state = {
+    mode: "excl",
+    amount: "1000",
+    rateSel: "14",
+    customRate: 10,
+    items: [ { name:"بند 1", amount:"500" }, { name:"بند 2", amount:"250" } ]
+  };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- audio ---------- */
+  var actx = null, soundOn = false;
+  function beep(freq, dur, type, vol){
+    if(!soundOn) return;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(vol || 0.06, actx.currentTime + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur + 0.02);
+    }catch(e){}
+  }
+  $("sndBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    this.textContent = soundOn ? "🔊 الصوت" : "🔇 الصوت";
+    if(soundOn) beep(640, 0.12, "triangle");
+  });
+  var toastT = null;
+  function toast(msg){
+    var t = $("toastd"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+  }
+
+  /* ---------- math ---------- */
+  function num(v){
+    var s = String(v == null ? "" : v).replace(/[٠-٩]/g, function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+    s = s.replace(/[,\s]/g, "");
+    if(s === "" || s === ".") return 0;
+    var n = Number(s);
+    return isFinite(n) ? Math.abs(n) : 0;
+  }
+  function r2(n){ return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function rate(){
+    if(state.rateSel === "custom") return Math.max(0, Math.min(100, Number(state.customRate) || 0));
+    return Number(state.rateSel) || 0;
+  }
+  function calc(amount, rt, mode){
+    var a = num(amount), p = Number(rt) || 0;
+    if(mode === "incl"){
+      var net = a / (1 + p / 100);
+      return { net: r2(net), vat: r2(a - net), gross: r2(a), mode: "incl", rate: p, amount: r2(a) };
+    }
+    var vat = a * p / 100;
+    return { net: r2(a), vat: r2(vat), gross: r2(a + vat), mode: "excl", rate: p, amount: r2(a) };
+  }
+  function invoiceTotals(){
+    var p = rate(), net = 0, vat = 0, rows = [];
+    state.items.forEach(function(it){
+      var a = num(it.amount);
+      var v = r2(a * p / 100);
+      rows.push({ name: it.name, amount: r2(a), vat: v, gross: r2(a + v) });
+      net += a; vat += v;
+    });
+    return { rows: rows, net: r2(net), vat: r2(vat), gross: r2(net + vat), rate: p, count: state.items.length };
+  }
+  function fmt(n){
+    return (Math.round(n * 100) / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  /* ---------- render ---------- */
+  function renderCalc(){
+    var p = rate(), c = calc(state.amount, p, state.mode);
+    $("vNet").textContent = fmt(c.net);
+    $("vVat").textContent = fmt(c.vat);
+    $("vGross").textContent = fmt(c.gross);
+    var f;
+    if(state.mode === "incl"){
+      f = "شامل: الصافي = " + fmt(c.amount) + " ÷ (1 + " + p + "÷100) = <b>" + fmt(c.net) + "</b> · الضريبة = " + fmt(c.amount) + " − " + fmt(c.net) + " = <b>" + fmt(c.vat) + "</b>";
+    } else {
+      f = "غير شامل: الضريبة = " + fmt(c.amount) + " × " + p + "÷100 = <b>" + fmt(c.vat) + "</b> · الإجمالي = " + fmt(c.amount) + " + " + fmt(c.vat) + " = <b>" + fmt(c.gross) + "</b>";
+    }
+    $("formula").innerHTML = f;
+    $("customWrap").style.display = state.rateSel === "custom" ? "flex" : "none";
+    Array.prototype.forEach.call(document.querySelectorAll(".mtab"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-mode") === state.mode);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".rbtn"), function(b){
+      b.classList.toggle("on", String(b.getAttribute("data-rate")) === String(p));
+    });
+  }
+
+  function renderInvoice(){
+    var p = rate(), t = invoiceTotals();
+    $("invRateLbl").textContent = "الضريبة " + p + "%";
+    var html = "";
+    state.items.forEach(function(it, i){
+      var a = num(it.amount), v = r2(a * p / 100);
+      html += '<div class="invrow">' +
+        '<input type="text" data-i="' + i + '" data-f="name" value="' + esc(it.name) + '" aria-label="اسم البند ' + (i + 1) + '">' +
+        '<input type="text" class="amt" data-i="' + i + '" data-f="amount" value="' + esc(it.amount) + '" inputmode="decimal" aria-label="مبلغ البند ' + (i + 1) + '">' +
+        '<span class="line-vat">' + fmt(v) + '</span>' +
+        '<button class="delx" data-del="' + i + '" type="button" title="حذف البند" aria-label="حذف البند">✕</button>' +
+      '</div>';
+    });
+    $("invrows").innerHTML = html;
+    $("iNet").textContent = fmt(t.net);
+    $("iVat").textContent = fmt(t.vat);
+    $("iGross").textContent = fmt(t.gross);
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+    });
+  }
+  function renderAll(){ renderCalc(); renderInvoice(); }
+
+  /* ---------- events ---------- */
+  $("modetabs").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-mode]") : null;
+    if(!b) return;
+    state.mode = b.getAttribute("data-mode");
+    renderAll(); save(); beep(620, 0.08);
+  });
+  $("amount").addEventListener("input", function(){ state.amount = this.value; renderCalc(); save(); });
+  $("rate").addEventListener("change", function(){ state.rateSel = this.value; renderAll(); save(); beep(560, 0.08); });
+  $("customRate").addEventListener("input", function(){
+    state.customRate = Number(this.value) || 0; state.rateSel = "custom"; renderAll(); save();
+  });
+  document.querySelector(".rates").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-rate]") : null;
+    if(!b) return;
+    state.rateSel = String(b.getAttribute("data-rate"));
+    $("rate").value = state.rateSel;
+    renderAll(); save(); beep(680, 0.08);
+  });
+
+  $("invrows").addEventListener("input", function(ev){
+    var el = ev.target;
+    var i = Number(el.getAttribute("data-i")), f = el.getAttribute("data-f");
+    if(isNaN(i) || !f || !state.items[i]) return;
+    state.items[i][f] = el.value;
+    var p = rate(), a = num(state.items[i].amount);
+    var span = el.parentElement.querySelector(".line-vat");
+    if(span) span.textContent = fmt(r2(a * p / 100));
+    var t = invoiceTotals();
+    $("iNet").textContent = fmt(t.net); $("iVat").textContent = fmt(t.vat); $("iGross").textContent = fmt(t.gross);
+    save();
+  });
+  $("invrows").addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest("[data-del]") : null;
+    if(!b) return;
+    var i = Number(b.getAttribute("data-del"));
+    if(state.items.length <= 1){ toast("لازم يفضل بند واحد على الأقل"); return; }
+    state.items.splice(i, 1);
+    renderInvoice(); save(); beep(320, 0.1);
+  });
+  $("addRow").addEventListener("click", function(){
+    state.items.push({ name:"بند " + (state.items.length + 1), amount:"" });
+    renderInvoice(); save(); beep(700, 0.08);
+  });
+
+  function invoiceText(){
+    var t = invoiceTotals();
+    var out = "ملخص الفاتورة — Eng Amer Karim · AK125\n";
+    out += "نسبة الضريبة: " + t.rate + "%\n\n";
+    t.rows.forEach(function(r, i){
+      out += (i + 1) + ". " + r.name + " — " + fmt(r.amount) + " + ضريبة " + fmt(r.vat) + " = " + fmt(r.gross) + "\n";
+    });
+    out += "\nالصافي: " + fmt(t.net) + "\nالضريبة: " + fmt(t.vat) + "\nالإجمالي: " + fmt(t.gross) + "\n";
+    return out;
+  }
+  $("copyInv").addEventListener("click", function(){
+    var txt = invoiceText();
+    var done = function(){ toast("ملخص الفاتورة اتنسخ"); beep(760, 0.1, "triangle"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallback(txt, done); });
+    } else fallback(txt, done);
+  });
+  function fallback(txt, done){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.insetInlineStart = "-9999px";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+    }catch(e){ toast("النسخ مش متاح"); }
+  }
+  $("clearInv").addEventListener("click", function(){
+    if(!window.confirm("تفريغ كل البنود؟")) return;
+    state.items = [ { name:"بند 1", amount:"" } ];
+    renderInvoice(); save(); beep(300, 0.1); toast("البنود اتفضّت");
+  });
+
+  document.addEventListener("keydown", function(ev){
+    var tag = (ev.target && ev.target.tagName || "").toLowerCase();
+    if(tag === "input" || tag === "select" || tag === "textarea") return;
+    if(ev.key === "i" || ev.key === "I"){
+      state.mode = state.mode === "excl" ? "incl" : "excl";
+      renderAll(); save(); beep(620, 0.08);
+    } else if(ev.key === "+" || ev.key === "="){ $("addRow").click(); }
+    else if(ev.key === "c" || ev.key === "C"){ $("copyInv").click(); }
+  });
+
+  /* ---------- persist ---------- */
+  var KEY = "dariba.v1";
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if(!o) return;
+      if(o.mode === "incl" || o.mode === "excl") state.mode = o.mode;
+      if(typeof o.amount === "string") state.amount = o.amount;
+      if(typeof o.rateSel === "string") state.rateSel = o.rateSel;
+      if(typeof o.customRate === "number") state.customRate = o.customRate;
+      if(Array.isArray(o.items) && o.items.length){
+        state.items = o.items.map(function(it){
+          return { name:String(it.name || ""), amount:String(it.amount == null ? "" : it.amount) };
+        });
+      }
+    }catch(e){}
+  }
+
+  /* ---------- public hook ---------- */
+  window.__dariba = {
+    calc: function(amount, rt, mode){ return calc(amount, rt, mode); },
+    rate: function(){ return rate(); },
+    set: function(amount, rt, mode){
+      if(amount !== undefined){ state.amount = String(amount); $("amount").value = state.amount; }
+      if(rt !== undefined){
+        var known = ["14","15","5","0"].indexOf(String(rt)) >= 0;
+        if(known){ state.rateSel = String(rt); }
+        else { state.rateSel = "custom"; state.customRate = Number(rt) || 0; $("customRate").value = state.customRate; }
+        $("rate").value = state.rateSel;
+      }
+      if(mode === "incl" || mode === "excl") state.mode = mode;
+      renderAll(); save();
+      return calc(state.amount, rate(), state.mode);
+    },
+    items: function(list){
+      if(Array.isArray(list)){
+        state.items = list.map(function(it){
+          if(typeof it === "number" || typeof it === "string") return { name:"بند", amount:String(it) };
+          return { name:String(it.name || "بند"), amount:String(it.amount == null ? "" : it.amount) };
+        });
+        if(!state.items.length) state.items = [ { name:"بند 1", amount:"" } ];
+      }
+      renderInvoice(); save();
+      return invoiceTotals();
+    },
+    invoice: function(){ return invoiceTotals(); },
+    invoiceText: function(){ return invoiceText(); },
+    report: function(){
+      return {
+        single: calc(state.amount, rate(), state.mode),
+        rate: rate(), mode: state.mode,
+        invoice: invoiceTotals()
+      };
+    },
+    version: "1.0"
+  };
+
+  /* ---------- boot ---------- */
+  load();
+  $("amount").value = state.amount;
+  $("rate").value = state.rateSel;
+  $("customRate").value = state.customRate;
+  renderAll();
+  window.addEventListener("beforeunload", save);
+})();
+</script>
+</body>
+</html>
